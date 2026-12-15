@@ -6,16 +6,16 @@ rate variability and respiratory rate**. The vitals are computed by the iSelfie 
 plan limits and test history are managed in the
 [iSelfie Developer Console](https://developer.iselfie.ai/).
 
-| Platform | Stable | Pre-release | Install |
-|---|---|---|---|
-| iOS | 0.9.1 | 1.0.0-rc.2 | Swift Package Manager — this repository |
-| Android | 0.9.0 | 1.0.0-rc.2 | Maven Central — `ai.iselfie:iselfie-sdk` |
-| Flutter | — | 1.0.0-rc.2 | Git — [ISelfieSDK-Flutter](https://github.com/AiZtech-Labs/ISelfieSDK-Flutter) |
+| Platform | Latest version | Install |
+|---|---|---|
+| iOS | 1.1.0-rc.1 | Swift Package Manager — this repository |
+| Android | 1.1.0-rc.1 | Maven Central — `ai.iselfie:iselfie-sdk` |
+| Flutter | 1.1.0-rc.1 | Git — [ISelfieSDK-Flutter](https://github.com/AiZtech-Labs/ISelfieSDK-Flutter) |
 
 All platforms have the same features and API, and from 1.0.0 on they share the same version
 number. The Flutter plugin runs these native SDKs; its setup is in its own repository.
-The install steps below use the stable versions; to try 1.0.0-rc.2, use that exact version
-instead.
+1.1.0-rc.1 is a release candidate: pin the exact version and check the [changelog](#changelog)
+before upgrading.
 
 > **Wellness, not medical.** The results are general wellness information. The SDK is not a
 > medical device and does not provide medical advice, diagnosis or treatment. Don't present your
@@ -60,11 +60,12 @@ instead.
 
 ### iOS
 
-In Xcode: **File → Add Package Dependencies…**, enter `https://github.com/AiZtech-Labs/ISelfieSDK`
-and add the **ISelfieSDK** library to your app target. Or, in a `Package.swift`:
+In Xcode: **File → Add Package Dependencies…**, enter `https://github.com/AiZtech-Labs/ISelfieSDK`,
+set the dependency rule to **Exact Version** `1.1.0-rc.1` and add the **ISelfieSDK** library to
+your app target. Or, in a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/AiZtech-Labs/ISelfieSDK", exact: "0.9.1")
+.package(url: "https://github.com/AiZtech-Labs/ISelfieSDK", exact: "1.1.0-rc.1")
 ```
 
 Add the camera usage text to your app's `Info.plist` (iOS requires it):
@@ -80,7 +81,7 @@ In your app's `build.gradle.kts` (the SDK is on Maven Central):
 
 ```kotlin
 dependencies {
-  implementation("ai.iselfie:iselfie-sdk:0.9.0")
+  implementation("ai.iselfie:iselfie-sdk:1.1.0-rc.1")
 }
 ```
 
@@ -452,6 +453,31 @@ Third-party components and their licenses are listed in
 Questions about the SDK, your plan or your account: **hi@iselfie.ai**.
 
 ## Changelog
+
+### 1.1.0-rc.1 (iOS, Android and Flutter, pre-release)
+
+Install it with the exact version: `exact: "1.1.0-rc.1"` (Swift Package Manager),
+`ai.iselfie:iselfie-sdk:1.1.0-rc.1` (Gradle) or `ref: 1.1.0-rc.1` (Flutter). The TeleHealth
+flow is documented in the [Developer Console docs](https://developer.iselfie.ai/).
+
+- TeleHealth blood pressure flow, for a patient identified by the `appUserId` given to
+  `initialize`:
+  - `ISelfieCardio.patientStatus`: the patient's date of birth, sex at birth and calibration.
+  - The BP calibration (`ISelfieCardioCalibrationViewController` on iOS,
+    `ISelfieCardioCalibration` on Android): date of birth and sex at birth when missing, a cuff
+    reading and a scan. Valid for 90 days. The calibration scan uses no test from the plan.
+  - The appointment scan (`ISelfieCardioAppointmentScan`): blood pressure in numbers for a
+    calibrated patient; after 90 days the patient can recalibrate or scan with the expired
+    calibration; never calibrated, the patient can calibrate first or skip and get a color and
+    its label (`CardioResult.bloodPressureClassification`), never numbers. It also carries
+    `localizedLabel` and `text`, the label and advice the result page shows, in the SDK's
+    language, for apps that hide the result page.
+- `CardioResult.bloodPressure.calibration` (`calibratedAt`, `validUntil`, `isExpired`) on a
+  calibrated appointment scan.
+- `CardioError.serverCode`: the API's own code when it sent one.
+- A back button on the "Before you start" page of the appointment scan.
+- The ready-made test (`ISelfieCardioTestViewController` / `ISelfieCardioTest`), its result and
+  the webhook are unchanged.
 
 ### 1.0.0-rc.2 (iOS, Android and Flutter, pre-release)
 
