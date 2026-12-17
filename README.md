@@ -8,13 +8,13 @@ plan limits and test history are managed in the
 
 | Platform | Latest version | Install |
 |---|---|---|
-| iOS | 1.1.0-rc.1 | Swift Package Manager — this repository |
-| Android | 1.1.0-rc.1 | Maven Central — `ai.iselfie:iselfie-sdk` |
-| Flutter | 1.1.0-rc.1 | Git — [ISelfieSDK-Flutter](https://github.com/AiZtech-Labs/ISelfieSDK-Flutter) |
+| iOS | 1.1.0-rc.2 | Swift Package Manager — this repository |
+| Android | 1.1.0-rc.2 | Maven Central — `ai.iselfie:iselfie-sdk` |
+| Flutter | 1.1.0-rc.2 | Git — [ISelfieSDK-Flutter](https://github.com/AiZtech-Labs/ISelfieSDK-Flutter) |
 
 All platforms have the same features and API, and from 1.0.0 on they share the same version
 number. The Flutter plugin runs these native SDKs; its setup is in its own repository.
-1.1.0-rc.1 is a release candidate: pin the exact version and check the [changelog](#changelog)
+1.1.0-rc.2 is a release candidate: pin the exact version and check the [changelog](#changelog)
 before upgrading.
 
 > **Wellness, not medical.** The results are general wellness information. The SDK is not a
@@ -61,11 +61,11 @@ before upgrading.
 ### iOS
 
 In Xcode: **File → Add Package Dependencies…**, enter `https://github.com/AiZtech-Labs/ISelfieSDK`,
-set the dependency rule to **Exact Version** `1.1.0-rc.1` and add the **ISelfieSDK** library to
+set the dependency rule to **Exact Version** `1.1.0-rc.2` and add the **ISelfieSDK** library to
 your app target. Or, in a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/AiZtech-Labs/ISelfieSDK", exact: "1.1.0-rc.1")
+.package(url: "https://github.com/AiZtech-Labs/ISelfieSDK", exact: "1.1.0-rc.2")
 ```
 
 Add the camera usage text to your app's `Info.plist` (iOS requires it):
@@ -81,7 +81,7 @@ In your app's `build.gradle.kts` (the SDK is on Maven Central):
 
 ```kotlin
 dependencies {
-  implementation("ai.iselfie:iselfie-sdk:1.1.0-rc.1")
+  implementation("ai.iselfie:iselfie-sdk:1.1.0-rc.2")
 }
 ```
 
@@ -453,6 +453,16 @@ Third-party components and their licenses are listed in
 Questions about the SDK, your plan or your account: **hi@iselfie.ai**.
 
 ## Changelog
+
+### 1.1.0-rc.2 (iOS, Android and Flutter, pre-release)
+
+Install it with the exact version: `exact: "1.1.0-rc.2"` (Swift Package Manager),
+`ai.iselfie:iselfie-sdk:1.1.0-rc.2` (Gradle) or `ref: 1.1.0-rc.2` (Flutter).
+
+- Android: apps built with R8 (code shrinking, on by default in Flutter, Expo and many release
+  setups) crashed when the scan started. The SDK's R8 rules now cover it, so no app
+  configuration is required. Update if your Android app ships with R8.
+- iOS: no changes.
 
 ### 1.1.0-rc.1 (iOS, Android and Flutter, pre-release)
 

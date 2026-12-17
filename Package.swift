@@ -16,8 +16,8 @@ let package = Package(
   targets: [
     .binaryTarget(
       name: "ISelfieSDK",
-      url: "https://github.com/AiZtech-Labs/ISelfieSDK/releases/download/1.1.0-rc.1/ISelfieSDK.xcframework.zip",
-      checksum: "8499811b809d672064de3e04df62db60b70a52a2d28d3919793730b07b4ef2e6"
+      url: "https://github.com/AiZtech-Labs/ISelfieSDK/releases/download/1.1.0-rc.2/ISelfieSDK.xcframework.zip",
+      checksum: "20d2947b30cf7b06bec66437b260db2919b69abbb3ba944110f51be38c6d2d55"
     ),
   ]
 )
