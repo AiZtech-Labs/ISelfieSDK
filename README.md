@@ -11,9 +11,11 @@ plan limits and test history are managed in the
 | iOS | 1.1.0-rc.2 | Swift Package Manager — this repository |
 | Android | 1.1.0-rc.2 | Maven Central — `ai.iselfie:iselfie-sdk` |
 | Flutter | 1.1.0-rc.2 | Git — [ISelfieSDK-Flutter](https://github.com/AiZtech-Labs/ISelfieSDK-Flutter) |
+| React Native | 1.1.0-rc.2 | npm — [`@aiztechlabs/iselfiesdk-reactnative`](https://www.npmjs.com/package/@aiztechlabs/iselfiesdk-reactnative) |
 
 All platforms have the same features and API, and from 1.0.0 on they share the same version
-number. The Flutter plugin runs these native SDKs; its setup is in its own repository.
+number. The Flutter plugin and the React Native package run these native SDKs; their setup is in
+[Other platforms](#other-platforms).
 1.1.0-rc.2 is a release candidate: pin the exact version and check the [changelog](#changelog)
 before upgrading.
 
@@ -25,6 +27,7 @@ before upgrading.
 
 - [Requirements](#requirements)
 - [Install](#install)
+- [Other platforms](#other-platforms)
 - [Before you start: access tokens](#before-you-start-access-tokens)
 - [Initialize](#initialize)
 - [Start the test](#start-the-test)
@@ -89,6 +92,20 @@ The SDK declares the `CAMERA` and `INTERNET` permissions and ships its own R8/Pr
 nothing else to add.
 
 On both platforms the SDK asks for camera permission itself when a test starts.
+
+## Other platforms
+
+The same test, API and version for cross-platform apps. Both run the native SDKs of this
+repository, which they install on their own.
+
+- **Flutter**: the `iselfie_sdk` plugin, from
+  [ISelfieSDK-Flutter](https://github.com/AiZtech-Labs/ISelfieSDK-Flutter) (with an example app).
+- **React Native** (also with Expo): the
+  [`@aiztechlabs/iselfiesdk-reactnative`](https://www.npmjs.com/package/@aiztechlabs/iselfiesdk-reactnative)
+  package on npm.
+
+The full guide for every platform is in the
+[iSelfie developer documentation](https://developer.iselfie.ai/).
 
 ## Before you start: access tokens
 
@@ -463,6 +480,7 @@ Install it with the exact version: `exact: "1.1.0-rc.2"` (Swift Package Manager)
   setups) crashed when the scan started. The SDK's R8 rules now cover it, so no app
   configuration is required. Update if your Android app ships with R8.
 - iOS: no changes.
+- React Native: first release, `@aiztechlabs/iselfiesdk-reactnative@1.1.0-rc.2` on npm.
 
 ### 1.1.0-rc.1 (iOS, Android and Flutter, pre-release)
 
